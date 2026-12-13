@@ -1,6 +1,6 @@
 # ZyGuard Lens
 
-ZyGuard Lens is a Windows anti-cheat scanner for Minecraft server staff. It examines a running Minecraft Java session for signs of injected clients, suspicious mods, and mouse macros, then saves the findings for staff review.
+ZyGuard Lens is a cheat scanner for Minecraft server staff. It examines a running Minecraft Java session for signs of injected clients, suspicious mods, and mouse macros, then saves the findings for staff review.
 
  [Release notes](https://github.com/PotFasterFiji/ZyGuard/releases/latest)
 
@@ -22,6 +22,4 @@ ZyGuard Lens is a Windows anti-cheat scanner for Minecraft server staff. It exam
 
 Reports are saved as JSON, text, and HTML in the **reports** folder beside the EXE.
 
-## Reviewing results
 
-Use findings to guide the screenshare. Check a flag against the evidence and the player's mod setup before making a moderation decision.
