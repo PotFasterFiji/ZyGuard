@@ -11,7 +11,7 @@
 3. Select the Minecraft Java process and click **Scan**.
 4. Expand findings to review their evidence, severity, and explanation.
 
-Reports are saved as **HTML, JSON, and text** in the `reports` folder beside the EXE. Review evidence in context before taking action against a player.
+Reports are saved as **HTML, JSON (`report.json`), `class-provenance.json`, text, and `evidence-bundle.zip`** in the `reports` folder beside the EXE. Review evidence in context before taking action against a player.
 
 ## What it reviews
 
@@ -26,13 +26,13 @@ Reports are saved as **HTML, JSON, and text** in the `reports` folder beside the
 | **Windows artifacts** | Available process, executable identity, history, and security-event evidence. Availability and scan limits appear in the report. |
 | **Staff workflow** | Severity filters, expandable evidence, report export, watch mode, and seven appearance options. |
 
-## Latest update — v2.0.1
+## Latest update — v2.0.2
 
-- **Single EXE distribution:** the scan engine and JVMTI agent are bundled. The agent is prepared in a versioned local cache and its hash is verified before use.
-- **Expanded native and JVM review:** bounded constant-pool capture, decoded literals, hook tracing, allocation sampling, DLL-copy comparisons, and thread execution evidence.
-- **False-positive fixes:** thread ownership and image-mapping checks use current module inventories. Specific MixinExtras generated reference classes require matching provider provenance; the JDK XML provider is recognized through its runtime module and platform loader.
-- **More appearances:** four additional backgrounds, bringing the total to seven.
-- **Validation:** 295 regression assertions passed, plus a live ownership recheck and replay of the reported runtime classes.
+- **Compact, readable `report.json`:** `classProvenance` is now written to `class-provenance.json` (and bundled inside `evidence-bundle.zip`) instead of inflating `report.json`.
+- **LWJGL native JAR validation:** official LWJGL native archives (`.dll`, `.so`, `.dylib`) are recognized when their vendor/platform manifest and `META-INF/*.sha1` sidecar digest match; missing or mismatched digests are still flagged.
+- **KotlinX Coroutines agent recognition:** JetBrains `kotlinx-coroutines-core` DebugProbes manifests/APIs are recognized only when both manifest metadata and expected `kotlinx.coroutines` classes match.
+- **Additional false-positive fixes:** added `shaderc` to known legitimate native names; excluded `.fabric/processedMods` and `.fabric/remappedJars` from external JAR memory references; scoped exceptions for `me.steinborn.krypton.*`, `com.deathmotion.marlowcrystal.*`, MixinExtras generated ref classes, and `MCSS-Scanner-Tests-*` temp executables.
+- **EXE SHA-256:** `d029792277ac60ed88408d312d3c61c619d826fab7e375b365d70b0cde9b1caf` (standalone build with embedded `ClassBytesAgent.dll` verified).
 
 ## Requirements
 
